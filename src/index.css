@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #04112e;
+    color: #fffdf9;
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    background-color: #04112e;
+  }
+}
+
+.royal-card {
+  background: linear-gradient(
+    160deg,
+    rgba(10, 27, 68, 0.94) 0%,
+    rgba(16, 40, 96, 0.92) 55%,
+    rgba(28, 34, 62, 0.94) 100%
+  );
+  backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(255, 158, 44, 0.6);
+  box-shadow:
+    0 22px 48px -14px rgba(2, 10, 32, 0.72),
+    0 0 28px -6px rgba(255, 140, 26, 0.25),
+    inset 0 1px 0 rgba(255, 210, 125, 0.28);
+}
+
+.royal-card-champagne {
+  background: linear-gradient(
+    155deg,
+    rgba(7, 19, 48, 0.92) 0%,
+    rgba(14, 34, 80, 0.9) 70%,
+    rgba(46, 30, 14, 0.88) 100%
+  );
+  border: 1px solid rgba(255, 158, 44, 0.42);
+  box-shadow:
+    0 12px 32px -14px rgba(2, 10, 32, 0.55),
+    inset 0 1px 0 rgba(255, 196, 107, 0.18);
+}
+
+.gold-shimmer-line {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 140, 26, 0.4) 20%,
+    rgba(255, 200, 92, 0.95) 50%,
+    rgba(255, 140, 26, 0.4) 80%,
+    transparent 100%
+  );
+}
+
+.royal-gold-text {
+  background: linear-gradient(135deg, #ffe29a 0%, #ffb347 40%, #ff8c1a 75%, #ffd27d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.royal-gold-text-light {
+  background: linear-gradient(135deg, #fff5cc 0%, #ffc45c 40%, #ff9424 72%, #ffe399 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes softPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.08);
+  }
+}
+
+.live-pulse-dot {
+  animation: softPulse 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-pulse-dot {
+    animation: none;
+  }
+}
